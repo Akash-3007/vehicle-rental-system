@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html ng-app="rentalApp">
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="app.js"></script>
+</head>
+<body ng-controller="mainCtrl">
+    <h2>AngularJS Firebase Integration</h2>
+    <form name="userForm" ng-submit="submitData()">
+        <input type="text" ng-model="user.name" required placeholder="Name">
+        <input type="email" ng-model="user.email" required placeholder="Email">
+        <button type="submit" ng-disabled="userForm.$invalid">Save to Firebase</button>
+    </form>
+    <p>{{message}}</p>
+    
+    <h3>Stored Data</h3>
+    <ul>
+        <li ng-repeat="d in dataList">{{d.name}} - {{d.email}}</li>
+    </ul>
+</body>
+</html>
